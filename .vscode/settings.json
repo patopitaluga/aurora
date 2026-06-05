@@ -1,0 +1,10 @@
+{
+  "search.useIgnoreFiles": false,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.git": true,
+    "**/.env": true,
+    "package-lock.json": true
+  },
+  "explorer.excludeGitIgnore": false
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurora</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="shell-header">
+        <button id="close-app" type="button" class="close-app" hidden aria-label="Close Aurora">
+          ×
+        </button>
+      </header>
+      <div id="status" class="status" hidden></div>
+      <div id="action-log" class="action-log" hidden></div>
+      <div id="approval" class="approval" hidden></div>
+      <pre id="output" class="output" hidden></pre>
+      <form id="form" class="prompt-row">
+        <input
+          id="query"
+          type="text"
+          placeholder="Ask Aurora anything…"
+          autocomplete="off"
+          spellcheck="true"
+        />
+        <button id="submit" type="submit">Ask</button>
+      </form>
+    </div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

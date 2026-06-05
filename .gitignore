@@ -1,0 +1,5 @@
+.DS_Store
+node_modules
+.env
+lib/topics/private/
+lib/topics/registry.local.js

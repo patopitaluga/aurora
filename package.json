@@ -1,0 +1,26 @@
+{
+  "name": "aurora",
+  "version": "1.0.0",
+  "description": "Topic-aware CLI orchestrator — routes questions to specialist agents with skills, MCP tools, and human approval for side effects.",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env index.ts",
+    "web:experimental": "node --env-file=.env lib/web-server.js",
+    "app:experimental": "node --env-file=.env electron/launch.js",
+    "demo": "node demo/screenshot-demo.js",
+    "test": "MEMORY_PATH=test/fixtures/memory-for-test.md node --env-file=.env --test test/**/*.test.js examples/**/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@openai/agents": "^0.11.5",
+    "nodemailer": "^8.0.10",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "electron": "^42.3.2"
+  }
+}

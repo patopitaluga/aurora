@@ -1,0 +1,239 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  font-size: 12px;
+  background: transparent;
+  color: #e8e8ea;
+}
+
+body {
+  -webkit-app-region: drag;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 6px 8px 8px;
+  background: rgba(22, 22, 26, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.shell-header {
+  display: none;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  align-items: center;
+  height: 18px;
+  margin: -2px 0 2px;
+  -webkit-app-region: drag;
+}
+
+.shell--electron .shell-header {
+  display: flex;
+}
+
+.close-app {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #9a9aa3;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.close-app:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8e8ea;
+}
+
+.status {
+  flex: 0 0 auto;
+  margin-bottom: 4px;
+  font-size: 10px;
+  color: #9a9aa3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-log {
+  flex: 0 0 auto;
+  margin-bottom: 4px;
+  padding: 4px 6px;
+  max-height: 72px;
+  overflow: auto;
+  border-radius: 6px;
+  border: 1px solid rgba(120, 170, 255, 0.18);
+  background: rgba(74, 124, 255, 0.08);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #b8c9ff;
+  white-space: pre-wrap;
+}
+
+.action-log:empty {
+  display: none;
+}
+
+.output {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 0 4px;
+  padding: 4px 6px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.output.is-error {
+  color: #ff8f8f;
+}
+
+.approval {
+  flex: 0 0 auto;
+  margin-bottom: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 196, 86, 0.35);
+  background: rgba(255, 196, 86, 0.08);
+  -webkit-app-region: no-drag;
+}
+
+.approval-title {
+  margin: 0 0 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffc456;
+}
+
+.approval-meta {
+  margin: 0 0 4px;
+  font-size: 10px;
+  color: #c8c8d0;
+}
+
+.approval-body {
+  margin: 0 0 6px;
+  max-height: 120px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #e8e8ea;
+}
+
+.approval-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.approval-actions button {
+  height: 24px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.approval-send {
+  background: #4a7cff;
+  color: #fff;
+}
+
+.approval-send:hover:not(:disabled) {
+  background: #5d8aff;
+}
+
+.approval-cancel {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8e8ea;
+}
+
+.approval-cancel:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.approval-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.prompt-row {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+#query {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+#query:focus {
+  border-color: rgba(120, 170, 255, 0.65);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+#query:disabled {
+  opacity: 0.6;
+}
+
+#submit {
+  flex: 0 0 auto;
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: #4a7cff;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#submit:hover:not(:disabled) {
+  background: #5d8aff;
+}
+
+#submit:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
